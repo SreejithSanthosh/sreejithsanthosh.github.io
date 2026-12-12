@@ -91,3 +91,31 @@ body:not(.dark) #sun {
 .logo-switches {
     flex-wrap: inherit;
 }
+
+/* Profile-style header: round photo, name, and subtitle */
+.logo a {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 10px;
+}
+
+.logo a img {
+    border-radius: 50%;
+    object-fit: cover;
+    transform: none;
+    margin-inline-end: 2px;
+    border: 1px solid var(--border);
+}
+
+.logo-subtitle {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--secondary);
+}
+
+@media screen and (max-width: 600px) {
+    .logo-subtitle {
+        display: none;
+    }
+}

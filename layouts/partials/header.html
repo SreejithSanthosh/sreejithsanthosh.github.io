@@ -71,7 +71,10 @@
                 {{- else if hasPrefix site.Params.label.iconSVG "<svg" }}
                     {{ site.Params.label.iconSVG | safeHTML }}
                 {{- end -}}
-                {{- $label_text -}}
+                <span class="logo-name">{{- $label_text -}}</span>
+                {{- with site.Params.label.subtitle }}
+                <span class="logo-subtitle">|&nbsp; {{ . }}</span>
+                {{- end }}
             </a>
             {{- end }}
             <div class="logo-switches">

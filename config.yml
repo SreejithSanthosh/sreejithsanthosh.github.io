@@ -10,18 +10,6 @@ pagination:
 taxonomies:
     tag: tags
 
-menu:
-    main:
-        - name: Research
-          url: papers/
-          weight: 1 
-        - name: Code
-          url: code/
-          weight: 2
-        - name: Blog
-          url: blog/
-          weight: 3
-
 params:
     description: "This website hosts Sreejith Santhosh's research papers, course materials, data, code, curriculum vitae, and contact information."
     author: Sreejith Santhosh
@@ -38,7 +26,7 @@ params:
     ShowBreadCrumbs: false
     ShowCodeCopyButtons: true
     ShowAllPagesInArchive: false
-    MainSections: ["books","courses","papers","data"]
+    MainSections: ["books","courses","data"]
     ShowToc: false
     disableScrollToTop: true
     TocOpen: true
@@ -49,7 +37,7 @@ params:
     profileMode:
           enabled: true
           title: Sreejith Santhosh
-          subtitle: "I am a physics PhD candidate at UC San Diego, in the group of <u>[Prof. Mattia Serra](https://www.mattiaserra.com)</u>, where my research focuses on theoretical biophysics, dynamical systems theory, and morphogenesis. Please check my papers on <u>[google scholar](https://scholar.google.com/citations?user=Ho1YlRIAAAAJ&hl=en&authuser=1)</u> to get sense of my research work. I did my undergrad in Engineering Physics at IIT Madras, where I worked on active matter theory with <u>[Prof. Sumesh Thampi](https://scholar.google.com/citations?user=PGXe1vkAAAAJ&hl=en&oi=ao).</u>
+          subtitle: "I am a physics PhD candidate at UC San Diego, in the group of <u>[Prof. Mattia Serra](https://www.mattiaserra.com)</u>, where my research focuses on theoretical biophysics, dynamical systems theory, and morphogenesis. I did my undergrad in Engineering Physics at IIT Madras, where I worked on active matter theory with <u>[Prof. Sumesh Thampi](https://scholar.google.com/citations?user=PGXe1vkAAAAJ&hl=en&oi=ao)</u>. To learn more about my research interests and contributions, see the <u>[Research](research/)</u> page below, or browse my papers on the <u>[Publications](publications/)</u> page and <u>[Google Scholar](https://scholar.google.com/citations?user=Ho1YlRIAAAAJ&hl=en&authuser=1)</u>.
                     <br></br>
                     Beyond research, I enjoy hiking, free diving, surfing, and being outdoors. 
                     In case you are interested in my work or want to chat, please reach out! 
@@ -73,9 +61,15 @@ params:
             - name: FTLEHub
               url: https://sreejithsanthosh.github.io/FTLEhub/
               tooltip: "Open-source MATLAB and Python codes for computing FTLE fields and Lagrangian Coherent Structures from flow data."
+            - name: Research
+              url: research/
+              tooltip: "My research interests and main contributions: mechanics of living matter and transport in complex flows."
             - name: Publications
               url: publications/
               tooltip: "Selected papers with short summaries and free-access PDFs (main text + supplementary information)."
+            - name: Blog
+              url: blog/
+              tooltip: "Notes and short pieces on physics and mechanics."
             # - name: Tags
             #   url: tags/
             # - name: Archive
@@ -113,8 +107,9 @@ params:
         hiddenInSingle: true
     label:
       text: "Sreejith Santhosh"
-      icon: favicon.ico
-      iconHeight: 18
+      icon: dp.jpeg
+      iconHeight: 34
+      subtitle: "PhD Candidate in Physics (Biophysics), UC San Diego"
 
 markup:
     goldmark:
