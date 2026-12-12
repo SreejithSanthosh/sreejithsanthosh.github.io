@@ -73,6 +73,9 @@ params:
             - name: FTLEHub
               url: https://sreejithsanthosh.github.io/FTLEhub/
               tooltip: "Open-source MATLAB and Python codes for computing FTLE fields and Lagrangian Coherent Structures from flow data."
+            - name: Publications
+              url: publications/
+              tooltip: "Selected papers with short summaries and free-access PDFs (main text + supplementary information)."
             # - name: Tags
             #   url: tags/
             # - name: Archive
