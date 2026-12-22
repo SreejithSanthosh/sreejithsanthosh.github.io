@@ -100,6 +100,16 @@ params:
         - name: Bluesky
           url: https://bsky.app/profile/sreejithsanthosh.bsky.social
 
+    # Front-page News. Blog posts are added automatically; list other news here.
+    news:
+        count: 5        # how many items to show
+        newDays: 30     # items newer than this get a "New" badge
+        items: []
+        # items:
+        #   - date: 2026-12-15
+        #     text: "New paper on ... is out in *PRL*."
+        #     link: /publications/     # optional
+
     assets:
         disableScrollBarStyle: true
     cover:

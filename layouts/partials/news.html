@@ -1,0 +1,46 @@
+{{- /*
+  Front-page News list. Merges:
+    1. blog posts (automatic), and
+    2. manual entries from config.yml -> params.news.items.
+  Settings (config.yml -> params.news): count (default 5), newDays (default 30).
+  (Items live in config.yml rather than data/ so this works on both the old
+  Hugo used for deploy and newer local Hugo, where site.Data was removed.)
+*/ -}}
+{{- $cfg := site.Params.news | default dict -}}
+{{- $count := $cfg.count | default 5 -}}
+{{- $newDays := $cfg.newDays | default 30 -}}
+
+{{- $items := slice -}}
+{{- range where site.RegularPages "Section" "blog" -}}
+  {{- $items = $items | append (dict
+      "date" .Date
+      "unix" .Date.Unix
+      "text" (printf "New blog post: %s" .Title)
+      "link" .RelPermalink) -}}
+{{- end -}}
+{{- range $cfg.items -}}
+  {{- $d := time.AsTime .date -}}
+  {{- $items = $items | append (dict
+      "date" $d
+      "unix" $d.Unix
+      "text" .text
+      "link" (.link | default "")) -}}
+{{- end -}}
+
+{{- with $items }}
+<section class="news">
+  <h2>News</h2>
+  <ul>
+    {{- range first $count (sort . "unix" "desc") }}
+    {{- $isNew := lt (now.Sub .date).Hours (mul $newDays 24.0) }}
+    <li>
+      <span class="news-date">{{ .date | time.Format "Jan 2006" }}</span>
+      {{- if $isNew }}<span class="news-badge">New</span>{{ end }}
+      <span class="news-text">
+        {{- if .link }}<a href="{{ .link }}">{{ .text | markdownify }}</a>{{ else }}{{ .text | markdownify }}{{ end -}}
+      </span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
